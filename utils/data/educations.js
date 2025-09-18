@@ -1,20 +1,20 @@
 export const educations = [
   {
     id: 1,
-    title: "Bachelor Degree",
-    duration: "2020 - Present",
-    institution: "National University of Bangladesh",
+    title: "Bachelor's in Computer Science",
+    duration: "August 2022 - Present",
+    institution: "National University of Computer and Emerging Sciences (FAST NUCES), Lahore",
   },
   {
     id: 2,
-    title: "Higher Secondary Certificate",
-    duration: "2018 - 2020",
-    institution: "Noakhali Islamia Kamil Madrasah",
+    title: "Intermediate, Computer Science",
+    duration: "2020 - 2022",
+    institution: "Punjab Group of Colleges, Vehari",
   },
   {
     id: 3,
-    title: "Secondary School Certificate",
-    duration: "2008 - 2018",
-    institution: "Baitus Saif Islamia Madrasah",
+    title: "Matriculation",
+    duration: "2018 - 2020",
+    institution: "The Educators",
   }
-]
+];

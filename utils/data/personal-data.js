@@ -1,17 +1,17 @@
 export const personalData = {
-  name: "ABU SAID",
+  name: "Muhammad Mubeen",
   profile: '/profile.png',
-  designation: "Software Developer",
-  description: "My name is ABU SAID. I am a professional and enthusiastic programmer in my daily life. I am a quick learner with a self-learning attitude. I love to learn and explore new technologies and am passionate about problem-solving. I love almost all the stacks of web application development and love to make the web more open to the world. My core skill is based on JavaScript and I love to do most of the things using JavaScript. I am available for any kind of job opportunity that suits my skills and interests.",
-  email: 'abusaid7388@gmail.com',
-  phone: '+8801608797655',
-  address: 'Middle Badda, Dhaka, Bangladesh - 1212 ',
-  github: 'https://github.com/said7388',
+  designation: "Data Engineer",
+  description: "I am Muhammad Mubeen, a Data Scientist and Machine Learning Enthusiast with a passion for transforming data into meaningful solutions. Specializing in machine learning, statistical analysis, and real-world data applications, I’ve built projects in fraud detection, recommendation systems, and employee analytics using Python, SQL, and tools like Scikit-learn, Streamlit, and XGBoost. Certified in Google Advanced Data Analytics and DeepLearning.AI’s Machine Learning and Deep Learning Specializations, I’m eager to explore LLMs and Generative AI to tackle complex challenges. Always learning, building, and experimenting, I’m ready to turn data into impact. Let’s connect and create value through data!",
+  email: 'mubeenvr27@gmail.com',
+  phone: '+923002851069',
+  address: 'Lahore Pakistan ',
+  github: 'https://github.com/mubeenvr27',
   facebook: 'https://www.facebook.com/abusaid.riyaz/',
   linkedIn: 'https://www.linkedin.com/in/abu-said-bd/',
-  twitter: 'https://twitter.com/said7388',
+  twitter: 'https://twitter.com/mubeenvr27',
   stackOverflow: 'https://stackoverflow.com/users/16840768/abu-said',
   leetcode: "https://leetcode.com/said3812/",
   devUsername: "said7388",
-  resume: "https://drive.google.com/file/d/1eyutpKFFhJ9X-qpQGKhUNnVRkB5Wer00/view?usp=sharing"
+  resume: "https://drive.google.com/file/d/1cg4E_6W90kqhtfQ0_959crWzACqeVPhh/view?usp=sharing"
 }
