@@ -2,16 +2,33 @@ import axios from 'axios';
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+// Debug log for environment variables
+console.log('Loaded Environment Variables:', {
+  EMAIL_ADDRESS: process.env.EMAIL_ADDRESS,
+  GMAIL_PASSKEY: process.env.GMAIL_PASSKEY,
+  TELEGRAM_BOT_TOKEN: process.env.TELEGRAM_BOT_TOKEN,
+  TELEGRAM_CHAT_ID: process.env.TELEGRAM_CHAT_ID,
+});
+
 // Create and configure Nodemailer transporter
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   host: 'smtp.gmail.com',
   port: 587,
-  secure: false, 
+  secure: false,
   auth: {
     user: process.env.EMAIL_ADDRESS,
-    pass: process.env.GMAIL_PASSKEY, 
+    pass: process.env.GMAIL_PASSKEY,
   },
+});
+
+// Verify transporter configuration
+transporter.verify((error, success) => {
+  if (error) {
+    console.error('Transporter Verification Error:', error);
+  } else {
+    console.log('Transporter is ready:', success);
+  }
 });
 
 // Helper function to send a message via Telegram
@@ -70,36 +87,60 @@ async function sendEmail(payload, message) {
 export async function POST(request) {
   try {
     const payload = await request.json();
-    const { name, email, message: userMessage } = payload;
-    const token = process.env.TELEGRAM_BOT_TOKEN;
-    const chat_id = process.env.TELEGRAM_CHAT_ID;
+    const { name, email, message: userMessage } = payload || {};
 
-    // Validate environment variables
-    if (!token || !chat_id) {
+    // Basic input validation
+    if (!name || !email || !userMessage) {
       return NextResponse.json({
         success: false,
-        message: 'Telegram token or chat ID is missing.',
+        message: 'Name, email, and message are required.',
       }, { status: 400 });
     }
 
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+      return NextResponse.json({
+        success: false,
+        message: 'Please provide a valid email address.',
+      }, { status: 400 });
+    }
+
+    // Validate email envs early to provide a clearer error
+    if (!process.env.EMAIL_ADDRESS || !process.env.GMAIL_PASSKEY) {
+      return NextResponse.json({
+        success: false,
+        message: 'Email service is not configured. Set EMAIL_ADDRESS and GMAIL_PASSKEY.',
+      }, { status: 500 });
+    }
+
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    const chat_id = process.env.TELEGRAM_CHAT_ID;
+
     const message = `New message from ${name}\n\nEmail: ${email}\n\nMessage:\n\n${userMessage}\n\n`;
 
-    // Send Telegram message
-    const telegramSuccess = await sendTelegramMessage(token, chat_id, message);
+    // Send Telegram message only if configured
+    let telegramSuccess = false;
+    if (token && chat_id) {
+      telegramSuccess = await sendTelegramMessage(token, chat_id, message);
+    }
 
-    // Send email
+    // Send email (primary channel)
     const emailSuccess = await sendEmail(payload, message);
 
-    if (telegramSuccess && emailSuccess) {
+    if (emailSuccess) {
       return NextResponse.json({
         success: true,
-        message: 'Message and email sent successfully!',
+        message: telegramSuccess
+          ? 'Message sent via email and Telegram.'
+          : 'Message sent via email.',
       }, { status: 200 });
     }
 
     return NextResponse.json({
       success: false,
-      message: 'Failed to send message or email.',
+      message: telegramSuccess
+        ? 'Email failed but Telegram succeeded.'
+        : 'Failed to send message. Please try again later.',
     }, { status: 500 });
   } catch (error) {
     console.error('API Error:', error.message);

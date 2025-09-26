@@ -8,7 +8,7 @@ export const personalData = {
   address: 'Lahore Pakistan ',
   github: 'https://github.com/mubeenvr27',
   facebook: 'https://www.facebook.com/abusaid.riyaz/',
-  linkedIn: 'https://www.linkedin.com/in/abu-said-bd/',
+  linkedIn: 'https://linkedin.com/in/muhammad-mubeen-%E2%86%97%EF%B8%8F-12737b21b',
   twitter: 'https://twitter.com/mubeenvr27',
   stackOverflow: 'https://stackoverflow.com/users/16840768/abu-said',
   leetcode: "https://leetcode.com/said3812/",
