@@ -1,44 +1,20 @@
-// @flow strict
+import Link from 'next/link';
 
-import { personalData } from "@/utils/data/personal-data";
-import BlogCard from "../components/homepage/blog/blog-card";
+export const metadata = { title: 'Research & writing | Muhammad Mubeen' };
 
-async function getBlogs() {
-  const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`)
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch data')
-  }
-
-  const data = await res.json();
-  return data;
-};
-
-async function page() {
-  const blogs = await getBlogs();
-
+export default function Blog() {
   return (
-    <div className="py-8">
-      <div className="flex justify-center my-5 lg:py-8">
-        <div className="flex  items-center">
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-          <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-2xl rounded-md">
-            All Blog
-          </span>
-          <span className="w-24 h-[2px] bg-[#1a1443]"></span>
-        </div>
+    <main className="shell section">
+      <Link className="text-link" href="/">← Back to portfolio</Link>
+      <div className="section-heading" style={{marginTop: '32px'}}>
+        <p className="eyebrow">Writing</p>
+        <h1 style={{fontSize:'clamp(2.2rem, 5vw, 4rem)'}}>Research & engineering updates</h1>
+        <p>Selected public research and engineering updates on LinkedIn.</p>
       </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8 xl:gap-10">
-        {
-          blogs.map((blog, i) => (
-            blog?.cover_image &&
-            <BlogCard blog={blog} key={i} />
-          ))
-        }
+      <div className="skills-grid">
+        <article className="education-card"><h2 style={{fontSize:'1.5rem'}}>Multimodal deep learning for flood mapping</h2><p className="education-note">Dual-stream UNet++ and model robustness under input-channel removal.</p><a className="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7540545820614418432/" target="_blank" rel="noopener noreferrer">Read update ↗</a></article>
+        <article className="education-card"><h2 style={{fontSize:'1.5rem'}}>From satellite imagery to medical imaging</h2><p className="education-note">Exploring missing-modality robustness in multimodal brain tumor segmentation.</p><a className="text-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7540545994619424769/" target="_blank" rel="noopener noreferrer">Read update ↗</a></article>
       </div>
-    </div>
+    </main>
   );
-};
-
-export default page;
+}
