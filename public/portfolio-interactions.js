@@ -64,7 +64,7 @@
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('visible'); reveal.unobserve(entry.target); }
     }), { threshold: .08 });
-    document.querySelectorAll('.reveal').forEach(el => reveal.observe(el));
+    document.querySelectorAll('.reveal').forEach((el,i) => { el.style.setProperty('--delay', ((i % 3)*65)+'ms'); reveal.observe(el); });
   }
   const links = [...nav.querySelectorAll('a')];
   if ('IntersectionObserver' in window) {
@@ -103,7 +103,7 @@
         if(!active||document.hidden){raf=0;return;}
         ctx.clearRect(0,0,w,h);
         const light=root.dataset.theme==='light';
-        const rgb=light?'42,90,135':'126,210,242';
+        const rgb=light?'137,79,44':'235,185,126';
         for(let i=0;i<particles.length;i++){
           const a=particles[i];a.x+=a.vx;a.y+=a.vy;
           if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
@@ -123,6 +123,21 @@
     }
   }
 
+  // Warm spotlight follows the pointer on desktop; no motion on reduced-motion devices.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const visual=document.querySelector('.hero-visual');
+    const spotlight=(el,xKey,yKey)=>{
+      el.addEventListener('pointermove', e=>{const b=el.getBoundingClientRect();el.style.setProperty(xKey, (100*(e.clientX-b.left)/b.width)+'%');el.style.setProperty(yKey,(100*(e.clientY-b.top)/b.height)+'%');},{passive:true});
+      el.addEventListener('pointerleave',()=>{el.style.setProperty(xKey,'50%');el.style.setProperty(yKey,'50%');});
+    };
+    if(visual)spotlight(visual,'--px','--py');
+    cards.forEach(card=>spotlight(card,'--mx','--my'));
+  }
+  const backTop=document.querySelector('.scroll-top');
+  if(backTop){
+    const updateTop=()=>backTop.classList.toggle('show',window.scrollY>650);
+    window.addEventListener('scroll',updateTop,{passive:true});updateTop();
+  }
   const contact = document.getElementById('contact-form');
   contact.addEventListener('submit', async event => {
     event.preventDefault();
