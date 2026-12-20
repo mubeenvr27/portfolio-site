@@ -1,37 +1,22 @@
-// app/layout.js
-import { Inter } from 'next/font/google';
-import Footer from './components/footer';
-import ScrollToTop from './components/helper/scroll-to-top';
-import ClientComponents from './components/helper/client-components';
-import Navbar from './components/navbar';
-import './css/card.scss';
-import './css/globals.scss';
+import './portfolio.css';
 
-const inter = Inter({ 
-  subsets: ['latin'],
-  display: 'swap',
-});
-
+const url = 'https://muhammad-mubeen.netlify.app';
 export const metadata = {
-  title: 'Portfolio of Muhammad Mubeen - Software Developer',
-  description: 'I am Muhammad Mubeen, a Data Scientist and Machine Learning Enthusiast...',
-  icons: {
-    icon: '/image/pic.png',
-  },
+  metadataBase: new URL(url),
+  title: 'Muhammad Mubeen | AI & Full-Stack Engineer',
+  description: 'Muhammad Mubeen — AI and full-stack engineer, healthcare AI, computer vision, multimodal deep learning and medical imaging research.',
+  keywords: ['Muhammad Mubeen', 'AI Engineer', 'Full-Stack Engineer', 'Medical AI', 'Deep Learning', 'Computer Vision', 'UNet++', 'FAST-NUCES'],
+  alternates: { canonical: '/' },
+  openGraph: { title: 'Muhammad Mubeen | AI & Full-Stack Engineer', description: 'Healthcare AI, intelligent software and multimodal deep learning research.', url, type: 'website', images: [{ url: '/image/Mubeen.jpg', alt: 'Muhammad Mubeen' }] },
+  twitter: { card: 'summary_large_image', title: 'Muhammad Mubeen | AI & Full-Stack Engineer', description: 'Healthcare AI, software engineering and applied research.', images: ['/image/Mubeen.jpg'] },
+  icons: { icon: '/image/pic.png' },
 };
-
+const themeScript = "try{let t=localStorage.getItem('mubeen-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}";
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <ClientComponents />
-        <Navbar />
-        <main className="min-h-screen relative mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-white">
-          {children}
-        </main>
-        <ScrollToTop />
-        <Footer />
-      </body>
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <body>{children}</body>
     </html>
   );
 }
