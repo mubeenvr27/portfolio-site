@@ -38,6 +38,7 @@
   let filter = 'all';
   const render = () => {
     const term = search.value.trim().toLowerCase();
+    document.getElementById('project-grid').classList.toggle('curated', filter === 'all' && !term);
     let visible = 0;
     cards.forEach(card => {
       const matches = (filter === 'all' || card.dataset.type.split(' ').includes(filter)) && (!term || card.dataset.search.includes(term));
@@ -82,6 +83,45 @@
   window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateProgress); } }, { passive: true });
   window.addEventListener('resize', updateProgress);
   updateProgress();
+
+  // Low-cost animated constellation, respecting reduced motion and page visibility.
+  const canvas = document.getElementById('hero-particles');
+  if (canvas && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      let w=1,h=1,dpr=1,particles=[], raf=0, active=true, pointer=null;
+      const hero=canvas.parentElement;
+      const resize=()=>{
+        const box=canvas.getBoundingClientRect();
+        w=box.width;h=box.height;dpr=Math.min(1.6,devicePixelRatio||1);
+        canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        const n=w<760?22:42;
+        particles=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.2+.8}));
+      };
+      const draw=()=>{
+        if(!active||document.hidden){raf=0;return;}
+        ctx.clearRect(0,0,w,h);
+        const light=root.dataset.theme==='light';
+        const rgb=light?'42,90,135':'126,210,242';
+        for(let i=0;i<particles.length;i++){
+          const a=particles[i];a.x+=a.vx;a.y+=a.vy;
+          if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+          ctx.beginPath();ctx.arc(a.x,a.y,a.r,0,Math.PI*2);ctx.fillStyle='rgba('+rgb+',.35)';ctx.fill();
+          for(let j=i+1;j<particles.length;j++){const b=particles[j],dist=Math.hypot(a.x-b.x,a.y-b.y);if(dist<95){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle='rgba('+rgb+','+(.14*(1-dist/95))+')';ctx.stroke();}}
+          if(pointer){const dist=Math.hypot(a.x-pointer.x,a.y-pointer.y);if(dist<130){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(pointer.x,pointer.y);ctx.strokeStyle='rgba('+rgb+','+(.25*(1-dist/130))+')';ctx.stroke();}}
+        }
+        raf=requestAnimationFrame(draw);
+      };
+      const resume=()=>{if(!raf&&active&&!document.hidden)raf=requestAnimationFrame(draw)};
+      resize();resume();
+      window.addEventListener('resize',resize,{passive:true});
+      hero.addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();pointer={x:e.clientX-b.left,y:e.clientY-b.top}},{passive:true});
+      hero.addEventListener('pointerleave',()=>{pointer=null});
+      document.addEventListener('visibilitychange',resume);
+      if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{active=entry.isIntersecting;resume()}).observe(hero);
+    }
+  }
 
   const contact = document.getElementById('contact-form');
   contact.addEventListener('submit', async event => {
