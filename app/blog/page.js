@@ -1,9 +1,11 @@
+import Link from 'next/link';
+
 export const metadata = { title: 'Research & writing | Muhammad Mubeen' };
 
 export default function Blog() {
   return (
     <main className="shell section">
-      <a className="text-link" href="/">← Back to portfolio</a>
+      <Link className="text-link" href="/">← Back to portfolio</Link>
       <div className="section-heading" style={{marginTop: '32px'}}>
         <p className="eyebrow">Writing</p>
         <h1 style={{fontSize:'clamp(2.2rem, 5vw, 4rem)'}}>Research & engineering updates</h1>
