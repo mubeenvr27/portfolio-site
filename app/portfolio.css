@@ -12,3 +12,10 @@
 @media(max-width:350px){.hero-actions .button{width:100%}.hero-visual{height:300px}.float-card small{display:none}.brand-name{font-size:.85rem}.nav-actions{gap:6px}.hero h1{font-size:2.85rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.anim-ready .reveal{opacity:1;transform:none}}
 .honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.email-fallback{color:var(--accent);font-size:.82rem;font-weight:600}.email-fallback:hover{text-decoration:underline}form button:disabled{opacity:.6}
+/* Keep decorative hero elements inside the viewport and clear of the portrait caption. */
+body{overflow-x:clip}
+.hero-visual{min-width:0}
+.hero-visual:before{inset:-12% 0}
+.float-bottom{bottom:26%}
+@media(max-width:760px){.hero-visual:before{inset:0}.float-bottom{bottom:24%}}
+@media(max-width:480px){.hero-visual{height:335px}.portrait-frame{width:75%;max-height:310px}.float-top{right:0;top:2%}.float-bottom{bottom:23%;left:0}.portrait-label{left:10px;right:10px;bottom:13px;padding:8px;gap:8px}.portrait-label strong{font-size:.8rem}.portrait-label small{font-size:.64rem}}
