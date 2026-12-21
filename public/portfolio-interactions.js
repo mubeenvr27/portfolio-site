@@ -138,10 +138,56 @@
     const updateTop=()=>backTop.classList.toggle('show',window.scrollY>650);
     window.addEventListener('scroll',updateTop,{passive:true});updateTop();
   }
+  // Self-contained demos; no network or user data storage.
+  const tokenize = text => text.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const corpus = [
+    ['DOC-01 · Updating documents','Upload a replacement document to the source folder. The ingestion worker detects new versions, extracts text, and refreshes searchable chunks.'],
+    ['DOC-02 · Source citations','Retrieval returns matching passages and document identifiers. Use the source citation to verify any answer against the original document.'],
+    ['DOC-03 · Access and authentication','Each workspace requires authorization. Administrators manage user access, roles and document visibility.'],
+    ['DOC-04 · Unsupported questions','When no matching passages are available, the assistant should abstain rather than invent an answer.'],
+    ['DOC-05 · Monitoring','Track ingestion failures, indexing latency and retrieval quality. Retry transient errors and record failed documents for review.']
+  ];
+  const stop = new Set(['a','an','the','i','to','how','do','is','what','my','can','of','for','and','in','you']);
+  const terms = t => tokenize(t).filter(w=>!stop.has(w)).map(w=>w.replace(/s$/,''));
+  const makeResult = (title,body,weight) => {
+    const item=document.createElement('div');item.className='demo-result';
+    const label=document.createElement('strong');label.textContent=title;item.append(label);
+    const p=document.createElement('p');p.textContent=body;item.append(p);
+    if(weight!==undefined){const meter=document.createElement('div');meter.className='demo-meter';const fill=document.createElement('span');fill.style.width=weight+'%';meter.append(fill);item.append(meter);}
+    return item;
+  };
+  const retrieve=()=>{
+    const query=terms(document.getElementById('retrieval-query').value);
+    const results=corpus.map(([title,body])=>({title,body,score:query.reduce((n,t)=>n+(terms(title+' '+body).includes(t)?1:0),0)})).filter(r=>r.score).sort((a,b)=>b.score-a.score).slice(0,3);
+    const box=document.getElementById('retrieval-results');box.replaceChildren();
+    if(!results.length){box.append(makeResult('No matching sources','Try asking about updating, access, citations or monitoring.'));return;}
+    results.forEach(r=>box.append(makeResult(r.title,r.body)));
+  };
+  const training = {
+    'Account access':['reset password login sign in account','cannot access profile authentication verification','forgot password account locked login'],
+    'Billing':['invoice charge payment subscription refund','card billing receipt incorrect amount','payment failed duplicate charge'],
+    'Technical support':['error app loading crash broken page','bug slow server API upload failed','application timeout technical issue']
+  };
+  const classify=()=>{
+    const words=tokenize(document.getElementById('classifier-text').value);
+    const vocab=new Set(Object.values(training).flat().flatMap(tokenize));
+    const known=words.filter(w=>vocab.has(w));
+    const box=document.getElementById('classifier-results');box.replaceChildren();
+    if(!known.length){box.append(makeResult('No recognized terms','Try a message containing password, invoice, error or upload.'));return;}
+    const scores=Object.entries(training).map(([name,examples])=>{const corpus=examples.flatMap(tokenize);const score=known.reduce((a,w)=>a+Math.log((corpus.filter(x=>x===w).length+1)/(corpus.length+vocab.size)),Math.log(1/3));return {name,score};});
+    const max=Math.max(...scores.map(x=>x.score));const sum=scores.reduce((a,x)=>a+Math.exp(x.score-max),0);
+    scores.sort((a,b)=>b.score-a.score).forEach((r,i)=>{const n=Math.round(100*Math.exp(r.score-max)/sum);box.append(makeResult((i===0?'Prediction: ':'')+r.name,n+'% model probability (synthetic training data)',n));});
+  };
+  document.getElementById('retrieval-demo')?.addEventListener('submit',e=>{e.preventDefault();retrieve();});
+  document.getElementById('classifier-demo')?.addEventListener('submit',e=>{e.preventDefault();classify();});
+  if(document.getElementById('retrieval-demo'))retrieve();
+  if(document.getElementById('classifier-demo'))classify();
+  document.querySelectorAll('[data-inquiry]').forEach(a=>a.addEventListener('click',()=>{const purpose=document.getElementById('contact-purpose');if(purpose)purpose.value=a.dataset.inquiry;}));
   const contact = document.getElementById('contact-form');
   contact.addEventListener('submit', async event => {
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(contact));
+    fields.message = 'Inquiry type: ' + fields.purpose + '\nBudget / salary: ' + (fields.budget || 'Not specified') + '\n\n' + fields.message;
     const status = document.getElementById('form-status');
     const fallback = document.getElementById('email-fallback');
     const button = contact.querySelector('button[type=submit]');
@@ -167,3 +213,4 @@
     }
   });
 })();
+

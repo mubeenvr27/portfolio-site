@@ -254,3 +254,41 @@ nav a.active:after,nav a:hover:after{height:1px;bottom:-7px;box-shadow:none}
 
 /* Constrain the orbit's rotating bounding box on narrow screens. */
 @media(max-width:760px){.hero-visual{overflow:clip;overflow-clip-margin:0px}.hero-orbit{width:min(86%,460px)}}
+
+
+/* International engineering and hiring */
+.hero-resume{font-size:.85rem;color:var(--muted);text-decoration:underline;text-underline-offset:4px;align-self:center}
+.services-grid,.resume-grid,.case-grid,.demo-grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.services-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-card,.case-card,.demo-card,.reference-panel{border:1px solid var(--line);background:linear-gradient(145deg,var(--surface-raised),var(--surface));padding:25px;border-radius:20px;min-width:0}
+.service-card,.case-card{display:flex;flex-direction:column;gap:12px;transition:border-color .25s,transform .25s}
+.service-card:hover,.case-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+.service-glyph{font-size:1.8rem;color:var(--accent)}
+.service-card h3,.case-card h3,.demo-card h3{font-size:1.45rem;line-height:1.2}
+.service-card p,.case-card p,.demo-card p,.reference-panel p{font-size:.95rem;color:var(--muted);line-height:1.65}
+.service-card ul{padding-left:17px;font-size:.86rem;line-height:1.8;color:var(--muted);margin:0}
+.service-card .text-link,.service-card .button{margin-top:auto;align-self:flex-start}
+.case-kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:700}
+.case-card h4{font-size:.8rem;color:var(--accent);margin:0}
+.case-flow{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:.72rem;padding:16px 0}
+.case-flow span{padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.case-flow b{color:var(--accent)}
+.case-metric{display:flex;align-items:center;gap:12px;min-height:62px;border-block:1px solid var(--line);padding:10px 0}
+.case-metric strong{font-size:2rem;color:var(--accent);white-space:nowrap}
+.case-metric span{font-size:.73rem;color:var(--muted)}
+.demo-card form{display:grid;gap:10px;margin:16px 0}
+.demo-card label{font-size:.82rem;font-weight:600}
+.demo-card input,.demo-card textarea,.contact-panel select{width:100%;border:1px solid var(--line);color:var(--text);background:var(--surface);border-radius:10px;padding:12px;font:inherit}
+.demo-card .button{justify-self:start}
+.demo-results{display:grid;gap:8px;min-height:76px}
+.demo-result{border:1px solid var(--line);padding:10px;border-radius:9px}
+.demo-result strong{display:block;color:var(--accent);font-size:.84rem}
+.demo-result p{font-size:.85rem}
+.demo-meter{height:7px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:7px}
+.demo-meter span{height:100%;display:block;background:var(--accent)}
+.reference-panel{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.reference-panel p{flex-basis:100%}
+@media(max-width:1100px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.case-grid,.resume-grid,.demo-grid{grid-template-columns:1fr}.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-card,.case-card,.demo-card{padding:18px}}
+@media(max-width:450px){.services-grid{grid-template-columns:1fr}}
