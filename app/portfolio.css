@@ -126,11 +126,11 @@ nav a.active:after,nav a:hover:after{content:"";position:absolute;bottom:-8px;le
  --display:Georgia,'Times New Roman',serif;--radius:20px;
 }
 :root[data-theme="light"]{
- --bg:#f4eee5;--surface:#fff9f1;--surface-raised:#e9dccb;--panel:#eee3d5;
- --text:#2b1b13;--muted:#655044;--soft:#765c4d;--line:#d5c0ad;
+ --bg:#ffffff;--surface:#ffffff;--surface-raised:#f6f2ed;--panel:#faf8f5;
+ --text:#30221b;--muted:#655044;--soft:#765c4d;--line:#e4d9cf;
  --accent:#8b4525;--accent-strong:#653018;--accent-ink:#fff8ed;--accent-soft:#ecd9c4;
- --blue:#9a5b41;--accent2:#a96739;--glow:#ac653a;--lightspot:#c8a17c;--hero-glow:#e9c9ac;--card-art:#ead4be;
- --header:rgba(244,238,229,.93);--shadow:0 25px 70px #6c422321;
+ --blue:#9a5b41;--accent2:#a96739;--glow:#ac653a;--lightspot:#ebd8c4;--hero-glow:#f7eee4;--card-art:#f0e4d7;
+ --header:rgba(255,255,255,.96);--shadow:0 25px 70px #6c422315;
 }
 body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg)}
 h1,h2,.contact-panel h2{font-family:var(--display);font-weight:400;letter-spacing:-.055em}

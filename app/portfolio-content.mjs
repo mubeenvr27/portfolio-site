@@ -62,8 +62,8 @@ return `
   <div class="hero-copy">
    <div class="availability"><span></span> Open to international remote roles &amp; scoped contract work</div>
    <h1>Muhammad<br><span class="hero-last">Mubeen<span class="accent">.</span></span></h1>
-   <p class="hero-role">AI &amp; Full-Stack Engineer<span class="cursor" aria-hidden="true"></span></p><p class="hero-statement">Intelligent products. Reliable engineering.</p>
-   <p class="hero-desc">I help teams turn AI into usable software — from document intelligence and workflow automation to full-stack SaaS and cloud infrastructure. Healthcare AI is my specialty; practical engineering is my foundation.</p>
+   <p class="hero-role">AI &amp; Full-Stack Engineer<span class="cursor" aria-hidden="true"></span></p><p class="hero-statement">Building AI solutions for international businesses.</p>
+   <p class="hero-desc">I help teams build RAG and LLM applications, automate workflows, and ship reliable full-stack SaaS and cloud systems. Healthcare AI is my specialty; applied research in computer vision and reliable multimodal learning is also a core focus.</p>
    <div class="hero-actions"><a href="#contact" class="button primary" data-inquiry="Project inquiry">Hire me <span>↗</span></a><a href="#contact" class="button secondary" data-inquiry="Introductory call">Book a call <span>↗</span></a><a href="#resumes" class="hero-resume">Résumés ↓</a></div>
    <div class="hero-social">${external(github,'GitHub')}${external(linkedin,'LinkedIn')}<a href="mailto:${email}">Email <span>↗</span></a></div>
   </div>

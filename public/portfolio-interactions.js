@@ -8,7 +8,7 @@
     toggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
     try { localStorage.setItem('mubeen-theme', theme); } catch (_) {}
   };
-  if (!root.dataset.theme) setTheme(matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  if (!root.dataset.theme) setTheme('light');
   else toggle.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   toggle.addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
 

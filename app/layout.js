@@ -11,10 +11,10 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title: 'Muhammad Mubeen | AI & Full-Stack Engineer', description: 'Healthcare AI, software engineering and applied research.', images: ['/image/mubeen-professional.webp'] },
   icons: { icon: '/image/mubeen-professional.webp' },
 };
-const themeScript = "try{let t=localStorage.getItem('mubeen-theme');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}";
+const themeScript = "try{let t=localStorage.getItem('mubeen-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}";
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>{children}</body>
     </html>
