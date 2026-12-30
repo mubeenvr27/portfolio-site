@@ -184,33 +184,36 @@
   if(document.getElementById('classifier-demo'))classify();
   document.querySelectorAll('[data-inquiry]').forEach(a=>a.addEventListener('click',()=>{const purpose=document.getElementById('contact-purpose');if(purpose)purpose.value=a.dataset.inquiry;}));
   const contact = document.getElementById('contact-form');
-  contact.addEventListener('submit', async event => {
-    event.preventDefault();
+  const status = document.getElementById('form-status');
+  const fallback = document.getElementById('email-fallback');
+  const copyButton = document.getElementById('copy-inquiry');
+  function prepareInquiry() {
     const fields = Object.fromEntries(new FormData(contact));
-    fields.message = 'Inquiry type: ' + fields.purpose + '\nBudget / salary: ' + (fields.budget || 'Not specified') + '\n\n' + fields.message;
-    const status = document.getElementById('form-status');
-    const fallback = document.getElementById('email-fallback');
-    const button = contact.querySelector('button[type=submit]');
-    const subject = 'Portfolio inquiry from ' + fields.name;
-    const body = 'Hello Mubeen,\n\n' + fields.message + '\n\n' + fields.name + '\n' + fields.email;
-    fallback.href = 'mailto:mubeenvr27@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    button.disabled = true;
-    status.textContent = 'Sending your message…';
+    const subject = 'Portfolio inquiry: ' + fields.purpose;
+    const lines = ['Hello Mubeen,', '', 'Inquiry type: ' + fields.purpose];
+    if (fields.budget) lines.push('Project budget: ' + fields.budget);
+    lines.push('', fields.message, '', fields.name, fields.email);
+    const body = lines.join('\n');
+    return { subject, body, href: 'mailto:mubeenvr27@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body) };
+  }
+  contact?.addEventListener('submit', event => {
+    event.preventDefault();
+    const draft = prepareInquiry();
+    fallback.href = draft.href;
+    fallback.textContent = 'Open prepared email draft ↗';
+    status.textContent = 'Your email draft is ready. Review and send it from your email app; if it does not open, copy the inquiry text and paste it into your email.';
+    window.location.href = draft.href;
+  });
+  copyButton?.addEventListener('click', async () => {
+    if (!contact.reportValidity()) return;
+    const draft = prepareInquiry();
+    fallback.href = draft.href;
+    fallback.textContent = 'Open prepared email draft ↗';
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify(fields), signal: AbortSignal.timeout(30000)
-      });
-      const data = await response.json();
-      if (!response.ok || !data.success) throw new Error('Delivery unavailable');
-      status.textContent = 'Message sent. Thank you for reaching out!';
-      contact.reset();
-      fallback.href = 'mailto:mubeenvr27@gmail.com';
+      await navigator.clipboard.writeText('To: mubeenvr27@gmail.com\nSubject: ' + draft.subject + '\n\n' + draft.body);
+      status.textContent = 'Inquiry copied. Paste it into your email and send it to mubeenvr27@gmail.com.';
     } catch {
-      status.textContent = 'Could not send here. Use the email link below to open your prepared message.';
-    } finally {
-      button.disabled = false;
+      status.textContent = 'Copying is unavailable in this browser. Use the prepared email link or contact me directly.';
     }
   });
 })();
-
